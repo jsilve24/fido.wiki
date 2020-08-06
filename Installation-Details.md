@@ -1,16 +1,16 @@
-We are still just learning best practices for installing *stray* on various systems. If you encounter an error not discussed below please open a new issue (listing your OS, c++ compiler versions). User feedback is very helpful for us in improving *stray*. 
+We are still just learning best practices for installing *fido* on various systems. If you encounter an error not discussed below please open a new issue (listing your OS, c++ compiler versions). User feedback is very helpful for us in improving *fido*. 
 
-There are four levels of installation depending on how much work users want to put into accelerating *stray*. Levels 2-4 can be done in any order as long as they precede level 1. 
+There are four levels of installation depending on how much work users want to put into accelerating *fido*. Levels 2-4 can be done in any order as long as they precede level 1. 
 
 ## Level 1: Minimal Work
-Install Stray via devtools, with minimal forethought. 
+Install Fido via devtools, with minimal forethought. 
 
 ``` r
-devtools::install_github("jsilve24/stray")
+devtools::install_github("jsilve24/fido")
 ```
 Or to download the development version
 ``` r
-devtools::install_github("jsilve24/stray", ref="develop")
+devtools::install_github("jsilve24/fido", ref="develop")
 ```
 
 ### Platform-Specific Notes 
@@ -24,7 +24,7 @@ Still working these out, we have figured out that gcc 4.9.3 seems to have troubl
 
 ### Building Vignettes
 
-Vignettes are prebuilt on the [*stray* webpage](https://jsilve24.github.io/stray/). If you 
+Vignettes are prebuilt on the [*fido* webpage](https://jsilve24.github.io/fido/). If you 
 want vignettes to build locally during package installation you must also pass the `build=TRUE` and `build_opts = c("--no-resave-data", "--no-manual")` options to `install_github`. 
 
 
@@ -71,6 +71,6 @@ Note: The locations of these symlinks and the version of clang installed by vary
 
 ## Level 4: Enable Intel MKL 
 
-For those looking for extreme speed (without sacrificing accuracy), we have enabled the Eigen MKL linkages in the code via the compiler flag `-DSTRAY_USE_MKL`. Moreover, this flag even enables some hand-coded calls to MKL routines that really give the code a boost. 
+For those looking for extreme speed (without sacrificing accuracy), we have enabled the Eigen MKL linkages in the code via the compiler flag `-DFIDO_USE_MKL`. Moreover, this flag even enables some hand-coded calls to MKL routines that really give the code a boost. 
 
 Currently, this option is for advanced users only. It requires you to download the package source, modify the file `src/Makevars.in` with the path to MKL, and the compile. In case it helps, the `src/Makevars.in` file has a commented out version of how the file looks on my machine with MKL set up. 
