@@ -42,8 +42,8 @@ dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, ifelse(.Platform$OS.type == "windows", "Makevars.win", "Makevars"))
 if (!file.exists(M)) file.create(M)
-cat("\nCXXFLAGS=-03 -march=native", 
-      "CXX11FLAGS=-03 -march=native",
+cat("\nCXXFLAGS=-O3 -march=native", 
+      "CXX11FLAGS=-O3 -march=native",
       file = M, sep = "\n", append = TRUE)
 ```
 ## Level 3: Enable OpenMP Parallelization (Mac OS X Only)
